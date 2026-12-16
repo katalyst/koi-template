@@ -8,6 +8,7 @@ require File.expand_path("../config/environment", __dir__)
 abort("The Rails environment is running in production mode!") if Rails.env.production?
 
 require "rspec/rails"
+require "koi/rspec"
 # require "webmock/rspec"
 require "shoulda/matchers"
 # require "active_storage_validations/matchers"
@@ -32,8 +33,6 @@ RSpec.configure do |config|
 
   # config.include ActiveStorageValidations::Matchers
   config.include FactoryBot::Syntax::Methods
-  # config.include Koi::Controller::HasAdminUsers::Test::ViewHelper, type: :view
-  # config.include SystemHelper, type: :system
 
   %i[model form].each do |type|
     config.include(Shoulda::Matchers::ActiveModel, type:)
