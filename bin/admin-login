@@ -4,7 +4,7 @@ require File.expand_path("../../config/environment", __FILE__)
 require "optparse"
 
 parser = OptionParser.new do |parser|
-  parser.banner = "Usage: admin-reset [options] email"
+  parser.banner = "Usage: admin-login [options] email"
 
   parser.on("-h", "--help", "Prints this help") do
     puts parser
@@ -23,7 +23,7 @@ unless (admin_user = Admin::User.find_by(email: ARGV.first))
   exit 1
 end
 
-token = admin_user.generate_token_for(:password_reset)
+token = admin_user.generate_token_for(:sign_in)
 begin
   puts "URL: #{Rails.application.routes.url_helpers.admin_session_token_url(token)}"
 rescue ArgumentError

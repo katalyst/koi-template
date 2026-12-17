@@ -40,7 +40,7 @@ fatal(admin_user.errors.full_messages.to_sentence) unless admin_user.valid?
 admin_user.save!
 puts "Created admin user #{admin_user.name} <#{admin_user.email}>"
 
-token = admin_user.generate_token_for(:password_reset)
+token = admin_user.generate_token_for(:sign_in)
 begin
   puts "Login: #{Rails.application.routes.url_helpers.admin_session_token_url(token)}"
 rescue ArgumentError
