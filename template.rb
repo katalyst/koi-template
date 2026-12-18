@@ -223,7 +223,7 @@ end
 
 def install_koi
   run("rails action_text:install")
-  run("rails koi:install:migrations")
+  run("rails koi:install")
   run("rails katalyst_content:install:migrations")
   run("rails katalyst_navigation:install:migrations")
 end

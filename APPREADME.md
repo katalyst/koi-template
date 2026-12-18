@@ -15,9 +15,14 @@ You will need to create an admin user to access `/admin`. In
 production and staging environments you can do this by getting a shell on an
 instance using `bin/ecs-ssh`.
 
-```ruby
-bin/admin-adduser
+```sh
+bin/koi admin create -n "Casey Client" -e casey@example.com
 ```
+
+This prints a sign-in link for the new admin to follow and set up a passkey.
+Locally, with neither option, it creates an admin for you. To send an existing
+admin a new sign-in link, run `bin/koi admin invite casey@example.com`;
+`bin/koi admin list` lists the site's admins.
 
 If your username matches your Katalyst email address then when you're running
 locally with local admin enabled in AdminController then you will be
